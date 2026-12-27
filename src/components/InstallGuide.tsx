@@ -66,61 +66,61 @@ export function InstallGuide() {
     <div className="space-y-6">
       {/* Pre-built Bundles */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 flex items-center justify-between gap-4">
+        <div className="bg-[#0A0A0A] border border-[#262626] rounded-[6px] p-5 flex items-center justify-between gap-4">
           <div>
-            <h3 className="text-sm font-semibold text-slate-100">
+            <h3 className="text-sm font-semibold text-[#FFFFFF] tracking-[-0.02em]">
               Firefox MV3 Package
             </h3>
-            <p className="mt-1 text-xs text-slate-400">
-              Includes <code className="text-slate-300">sidebar_action</code>,{' '}
-              <code className="text-slate-300">icon.svg</code>, and Gecko data permissions.
+            <p className="mt-1 text-xs text-[#A3A3A3]">
+              Includes <code className="text-[#FFFFFF]">sidebar_action</code>,{' '}
+              <code className="text-[#FFFFFF]">icon.svg</code>, and Gecko data permissions.
             </p>
           </div>
           <a
             href="/downloads/firefox-tabvault.zip"
             download="firefox-tabvault.zip"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] bg-[#FFFFFF] hover:bg-[#E5E5E5] text-[#000000] text-xs font-semibold transition-colors duration-100 whitespace-nowrap shrink-0"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
             firefox-tabvault.zip
           </a>
         </div>
 
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 flex items-center justify-between gap-4">
+        <div className="bg-[#0A0A0A] border border-[#262626] rounded-[6px] p-5 flex items-center justify-between gap-4">
           <div>
-            <h3 className="text-sm font-semibold text-slate-100">
+            <h3 className="text-sm font-semibold text-[#FFFFFF] tracking-[-0.02em]">
               Chromium MV3 Package
             </h3>
-            <p className="mt-1 text-xs text-slate-400">
-              Chrome, Brave &amp; Edge bundle with <code className="text-slate-300">sidePanel</code>{' '}
+            <p className="mt-1 text-xs text-[#A3A3A3]">
+              Chrome, Brave &amp; Edge bundle with <code className="text-[#FFFFFF]">sidePanel</code>{' '}
               and generated 16/48/128 PNG icons.
             </p>
           </div>
           <a
             href="/downloads/chromium-tabvault.zip"
             download="chromium-tabvault.zip"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] bg-[#0A0A0A] hover:bg-[#171717] border border-[#262626] hover:border-[#404040] text-[#FFFFFF] text-xs font-semibold transition-colors duration-100 whitespace-nowrap shrink-0"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
             chromium-tabvault.zip
           </a>
         </div>
       </div>
 
       {/* Build Commands */}
-      <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5">
-        <div className="flex items-center gap-2 text-sm font-semibold text-slate-100">
-          <Terminal className="w-4 h-4 text-emerald-400" />
+      <div className="bg-[#0A0A0A] border border-[#262626] rounded-[6px] p-5">
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#FFFFFF] tracking-[-0.02em]">
+          <Terminal className="w-4 h-4 text-[#A3A3A3]" strokeWidth={1.5} />
           Zero-Dependency Build Commands
         </div>
-        <p className="mt-1 text-xs text-slate-400">
-          No <code className="text-slate-300">npm install</code> required. Uses only Node.js
-          built-in <code className="text-slate-300">fs</code>,{' '}
-          <code className="text-slate-300">path</code>, and{' '}
-          <code className="text-slate-300">zlib</code> modules.
+        <p className="mt-1 text-xs text-[#A3A3A3]">
+          No <code className="text-[#FFFFFF]">npm install</code> required. Uses only Node.js
+          built-in <code className="text-[#FFFFFF]">fs</code>,{' '}
+          <code className="text-[#FFFFFF]">path</code>, and{' '}
+          <code className="text-[#FFFFFF]">zlib</code> modules.
         </p>
 
-        <pre className="mt-3 p-4 rounded-lg bg-[#0b1222] border border-slate-800 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed">
+        <pre className="mt-3 p-4 rounded-[4px] bg-[#000000] border border-[#262626] text-xs font-mono text-[#FFFFFF] overflow-x-auto leading-relaxed">
 {`cd tabvault
 npm run build   # Generates PNG icons, dist/firefox/, dist/chromium/, and both .zip archives
 npm run icons   # Regenerate 16x16, 48x48, and 128x128 PNG icons into src/icons/
@@ -129,17 +129,17 @@ npm run clean   # Remove dist/ build output`}
       </div>
 
       {/* Browser-specific Install Steps */}
-      <div className="bg-[#0f172a] border border-slate-800 rounded-xl overflow-hidden">
-        <div className="flex items-center gap-1 p-2 border-b border-slate-800 bg-[#0b1222] overflow-x-auto">
+      <div className="bg-[#0A0A0A] border border-[#262626] rounded-[6px] overflow-hidden">
+        <div className="flex items-center gap-1 p-2 border-b border-[#262626] bg-[#000000] overflow-x-auto">
           {(['firefox', 'chrome', 'brave', 'edge'] as BrowserTarget[]).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setBrowser(key)}
-              className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors duration-100 whitespace-nowrap shrink-0 cursor-pointer ${
                 browser === key
-                  ? 'bg-slate-800 text-emerald-300'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#FFFFFF] text-[#000000] font-semibold'
+                  : 'text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#141414]'
               }`}
             >
               {INSTALL_STEPS[key].name}
@@ -148,22 +148,22 @@ npm run clean   # Remove dist/ build output`}
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#A3A3A3]">
             <span>
               Extensions Page:{' '}
-              <code className="text-slate-200 font-mono">{active.url}</code>
+              <code className="text-[#FFFFFF] font-mono">{active.url}</code>
             </span>
-            <span aria-hidden="true">·</span>
+            <span className="text-[#525252]" aria-hidden="true">/</span>
             <span>
               Load Target:{' '}
-              <code className="text-emerald-300 font-mono">{active.folder}</code>
+              <code className="text-[#FFFFFF] font-mono">{active.folder}</code>
             </span>
           </div>
 
           <ol className="space-y-3">
             {active.steps.map((step, index) => (
-              <li key={index} className="flex items-start gap-3 text-sm text-slate-200">
-                <span className="font-mono tabular-nums text-xs font-semibold text-emerald-400 mt-0.5 w-5 shrink-0">
+              <li key={index} className="flex items-start gap-3 text-[13px] text-[#E5E5E5]">
+                <span className="font-mono tabular-nums text-xs font-semibold text-[#A3A3A3] mt-0.5 w-6 shrink-0">
                   0{index + 1}.
                 </span>
                 <span>{step}</span>

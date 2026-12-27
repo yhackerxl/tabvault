@@ -11,12 +11,12 @@ TabVault parks inactive research tabs, pull requests, documentation, and cloud d
 - **Zero Dependencies, Zero Telemetry**: Pure vanilla HTML, CSS, JavaScript, and Node.js built-in modules (`fs`, `path`, `zlib`). No frameworks, bundlers, analytics, or remote requests.
 - **Smart `+ Stash All`**: Saves open tabs into your vault with URL deduplication, automatically skips **pinned tabs**, **audible tabs**, and **`localhost` / `127.0.0.1` dev servers**, guarantees at least one tab stays open in the window, and closes the stashed tabs to reclaim memory immediately.
 - **`+ Current` Quick Park**: Stashes and closes only the currently active tab.
-- **`❄ Freeze RAM`**: Uses the native `tabs.discard()` API on inactive, non-pinned, non-audible tabs to drop their memory footprint to 0 MB without closing them from your tab strip.
+- **`Freeze RAM`**: Uses the native `tabs.discard()` API on inactive, non-pinned, non-audible tabs to drop their memory footprint to 0 MB without closing them from your tab strip.
 - **`Pop` vs `Keep` Click Modes**:
   - **Pop** opens the saved URL in a new active tab and removes it from your vault.
   - **Keep** opens the saved URL while keeping it pinned inside your vault for repeated reference.
-- **Auto-Category Tagging & Instant Filtering**: Automatically classifies saved URLs into `Code`, `Docs`, `Local`, `Cloud`, and `Other`, paired with a sticky search bar and category filter pills.
-- **Inline 1-Line Dev Notes**: Attach quick context notes (e.g., `PR #142 auth middleware fix`) directly inside any tab card.
+- **Auto-Category Tagging & Instant Filtering**: Automatically classifies saved URLs into `[CODE]`, `[DOCS]`, `[LOCAL]`, `[CLOUD]`, and `[OTHER]`, paired with a sticky search bar and monochrome filter tabs.
+- **Inline 1-Line Dev Notes**: Attach quick context notes (e.g., `PR #142 auth middleware fix`) directly inside any tab row.
 - **Portable Exports & Backups**: One-click **Copy MD** (Markdown checklist), **Export JSON**, and **Import JSON** with deduplicated merge.
 - **Cross-Browser Keyboard Shortcut**: Toggle the sidebar instantly with **`Alt+V`** in Firefox, Google Chrome, Brave, and Microsoft Edge.
 
@@ -28,10 +28,10 @@ TabVault parks inactive research tabs, pull requests, documentation, and cloud d
 tabvault/
 ├── src/
 │   ├── background.js          # Cross-browser Firefox sidebarAction & Chromium sidePanel controller
-│   ├── icon.svg               # Minimalist 64x64 Dark Slate & Emerald vector icon
+│   ├── icon.svg               # Minimalist 64x64 monochrome Black & White vector icon
 │   ├── icons/                 # Generated 16x16, 48x48, 128x128 PNG icons (for Chromium stores)
 │   ├── sidebar.html           # Vertical sidebar markup
-│   ├── sidebar.css            # Dark Slate & Emerald theme styles
+│   ├── sidebar.css            # Pure monochrome Black & White stylesheet
 │   └── sidebar.js             # Vault storage, auto-tagging, stashing, freezing, notes & I/O
 ├── manifests/
 │   ├── manifest.firefox.json  # Firefox Manifest V3 (sidebar_action + gecko settings)

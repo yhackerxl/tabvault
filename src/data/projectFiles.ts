@@ -51,7 +51,7 @@ export const PROJECT_FILES: ProjectFile[] = [
     folder: 'src',
     name: 'icon.svg',
     language: 'svg',
-    summary: '64x64 minimalist Dark Slate & Emerald vector icon with 3 stacked tab bars.',
+    summary: '64x64 pure monochrome Black & White geometric vector icon with 3 stacked tab bars.',
     content: iconSvg,
   },
   {
@@ -59,7 +59,7 @@ export const PROJECT_FILES: ProjectFile[] = [
     folder: 'src',
     name: 'sidebar.html',
     language: 'html',
-    summary: 'Vertical sidebar markup with top bar, action row, sticky search, filter pills, and footer.',
+    summary: 'Vertical sidebar markup with monochrome SVG icons, sticky search, filter tabs, and footer.',
     content: sidebarHtml,
   },
   {
@@ -67,7 +67,7 @@ export const PROJECT_FILES: ProjectFile[] = [
     folder: 'src',
     name: 'sidebar.css',
     language: 'css',
-    summary: 'Zero-dependency Dark Slate & Emerald stylesheet with tabular counters and clean focus rings.',
+    summary: 'Zero-dependency pure monochrome Black & White stylesheet with Swiss-grid typography.',
     content: sidebarCss,
   },
   {

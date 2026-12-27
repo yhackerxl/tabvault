@@ -93,36 +93,35 @@ function sdRoundedRect(px, py, x, y, w, h, r) {
  * Returns [r, g, b, a] in 0..255.
  */
 function sampleIcon(u, v) {
-  // Outer rounded square: rect x=3 y=3 w=58 h=58 rx=14, stroke-width=4
-  // Outer edge extends 2 units past path, inner fill edge is 2 units inside.
-  const outerDist = sdRoundedRect(u, v, 1, 1, 62, 62, 16);
+  // Outer rounded square: rect x=3 y=3 w=58 h=58 rx=8, stroke-width=3.5
+  const outerDist = sdRoundedRect(u, v, 1.25, 1.25, 61.5, 61.5, 9.75);
   if (outerDist > 0) {
     return [0, 0, 0, 0];
   }
 
-  const innerDist = sdRoundedRect(u, v, 5, 5, 54, 54, 12);
+  const innerDist = sdRoundedRect(u, v, 4.75, 4.75, 54.5, 54.5, 6.25);
   if (innerDist > 0) {
-    // Emerald border (#10b981)
-    return [16, 185, 129, 255];
+    // Pure white border (#FFFFFF)
+    return [255, 255, 255, 255];
   }
 
-  // Bar 1: x=14 y=16 w=36 h=8 rx=4 (#10b981)
-  if (sdRoundedRect(u, v, 14, 16, 36, 8, 4) <= 0) {
-    return [16, 185, 129, 255];
+  // Bar 1: x=14 y=16 w=36 h=7 rx=1.5 (#FFFFFF)
+  if (sdRoundedRect(u, v, 14, 16, 36, 7, 1.5) <= 0) {
+    return [255, 255, 255, 255];
   }
 
-  // Bar 2: x=14 y=28 w=28 h=8 rx=4 (#38bdf8)
-  if (sdRoundedRect(u, v, 14, 28, 28, 8, 4) <= 0) {
-    return [56, 189, 248, 255];
+  // Bar 2: x=14 y=28.5 w=26 h=7 rx=1.5 (#A3A3A3)
+  if (sdRoundedRect(u, v, 14, 28.5, 26, 7, 1.5) <= 0) {
+    return [163, 163, 163, 255];
   }
 
-  // Bar 3: x=14 y=40 w=20 h=8 rx=4 (#94a3b8)
-  if (sdRoundedRect(u, v, 14, 40, 20, 8, 4) <= 0) {
-    return [148, 163, 184, 255];
+  // Bar 3: x=14 y=41 w=18 h=7 rx=1.5 (#525252)
+  if (sdRoundedRect(u, v, 14, 41, 18, 7, 1.5) <= 0) {
+    return [82, 82, 82, 255];
   }
 
-  // Dark slate fill (#0f172a)
-  return [15, 23, 42, 255];
+  // True black fill (#000000)
+  return [0, 0, 0, 255];
 }
 
 function renderIconRgba(size) {

@@ -628,34 +628,6 @@ function syncModeUI() {
   els.modeKeep.setAttribute('aria-pressed', String(state.mode === 'keep'));
 }
 
-function createIconSvg(type) {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('width', '13');
-  svg.setAttribute('height', '13');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '2');
-  svg.setAttribute('stroke-linecap', 'round');
-  svg.setAttribute('stroke-linejoin', 'round');
-  svg.setAttribute('aria-hidden', 'true');
-
-  if (type === 'note') {
-    const path1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path1.setAttribute('d', 'M12 20h9');
-    const path2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path2.setAttribute('d', 'M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z');
-    svg.append(path1, path2);
-  } else {
-    const path1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path1.setAttribute('d', 'M18 6 6 18');
-    const path2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path2.setAttribute('d', 'm6 6 12 12');
-    svg.append(path1, path2);
-  }
-  return svg;
-}
-
 function buildFaviconElement(entry, domain) {
   const wrap = document.createElement('div');
   wrap.className = 'tab-favicon-wrap';
@@ -686,53 +658,50 @@ function buildFaviconElement(entry, domain) {
 function buildTabCard(entry) {
   const domain = parseHostname(entry.url) || entry.url;
   const isEditing = state.editingId === entry.id;
+  const normalizedTag = VALID_TAGS.includes(entry.tag) ? entry.tag : 'Other';
 
-  const card = document.createElement('article');
-  card.className = 'tab-card';
-  card.tabIndex = 0;
-  card.setAttribute('role', 'button');
-  card.setAttribute('aria-label', `Open ${entry.title}`);
+  const item = document.createElement('article');
+  item.className = `tab-item${isEditing ? ' is-editing' : ''}`;
+  item.tabIndex = 0;
+  item.setAttribute('role', 'button');
+  item.setAttribute('aria-label', `Open ${entry.title}`);
 
-  card.addEventListener('click', () => {
+  item.addEventListener('click', () => {
     if (state.editingId === entry.id) return;
     handleOpenCard(entry);
   });
 
-  card.addEventListener('keydown', (e) => {
-    if (e.target !== card) return;
+  item.addEventListener('keydown', (e) => {
+    if (e.target !== item) return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       handleOpenCard(entry);
     }
   });
 
-  const topRow = document.createElement('div');
-  topRow.className = 'tab-card-top';
+  const row = document.createElement('div');
+  row.className = 'tab-row';
 
   const faviconEl = buildFaviconElement(entry, domain);
 
-  const body = document.createElement('div');
-  body.className = 'tab-body';
+  const main = document.createElement('div');
+  main.className = 'tab-main';
 
-  const titleEl = document.createElement('div');
+  const titleEl = document.createElement('span');
   titleEl.className = 'tab-title';
   titleEl.textContent = entry.title;
-  titleEl.title = entry.title;
-
-  const meta = document.createElement('div');
-  meta.className = 'tab-meta';
+  titleEl.title = `${entry.title} — ${entry.url}`;
 
   const tagEl = document.createElement('span');
-  tagEl.className = `tab-tag tab-tag--${VALID_TAGS.includes(entry.tag) ? entry.tag : 'Other'}`;
-  tagEl.textContent = entry.tag;
+  tagEl.className = 'tab-tag';
+  tagEl.textContent = `[${normalizedTag.toUpperCase()}]`;
 
   const domainEl = document.createElement('span');
   domainEl.className = 'tab-domain';
-  domainEl.textContent = domain;
+  domainEl.textContent = domain.replace(/^www\./, '');
   domainEl.title = entry.url;
 
-  meta.append(tagEl, domainEl);
-  body.append(titleEl, meta);
+  main.append(titleEl, tagEl, domainEl);
 
   const actions = document.createElement('div');
   actions.className = 'tab-actions';
@@ -740,9 +709,9 @@ function buildTabCard(entry) {
   const editBtn = document.createElement('button');
   editBtn.type = 'button';
   editBtn.className = 'card-action-btn';
+  editBtn.textContent = 'Note';
   editBtn.title = entry.note ? 'Edit dev note' : 'Add dev note';
   editBtn.setAttribute('aria-label', editBtn.title);
-  editBtn.appendChild(createIconSvg('note'));
   editBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     state.editingId = isEditing ? null : entry.id;
@@ -751,18 +720,18 @@ function buildTabCard(entry) {
 
   const delBtn = document.createElement('button');
   delBtn.type = 'button';
-  delBtn.className = 'card-action-btn card-action-btn--delete';
+  delBtn.className = 'card-action-btn';
+  delBtn.textContent = 'Remove';
   delBtn.title = 'Remove from vault';
   delBtn.setAttribute('aria-label', 'Remove from vault');
-  delBtn.appendChild(createIconSvg('delete'));
   delBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     handleDeleteCard(entry.id);
   });
 
   actions.append(editBtn, delBtn);
-  topRow.append(faviconEl, body, actions);
-  card.appendChild(topRow);
+  row.append(faviconEl, main, actions);
+  item.appendChild(row);
 
   if (isEditing) {
     const editor = document.createElement('form');
@@ -802,21 +771,21 @@ function buildTabCard(entry) {
     });
 
     editor.append(input, saveBtn, cancelBtn);
-    card.appendChild(editor);
+    item.appendChild(editor);
 
     queueMicrotask(() => {
       input.focus();
       input.setSelectionRange(input.value.length, input.value.length);
     });
   } else if (entry.note) {
-    const noteBadge = document.createElement('div');
-    noteBadge.className = 'tab-note-badge';
-    noteBadge.textContent = entry.note;
-    noteBadge.title = entry.note;
-    card.appendChild(noteBadge);
+    const noteLine = document.createElement('div');
+    noteLine.className = 'tab-note-line';
+    noteLine.textContent = entry.note;
+    noteLine.title = entry.note;
+    item.appendChild(noteLine);
   }
 
-  return card;
+  return item;
 }
 
 function render() {
@@ -839,11 +808,11 @@ function render() {
     desc.className = 'empty-desc';
 
     if (total === 0) {
-      title.textContent = 'Your vault is empty';
-      desc.textContent = 'Click "+ Stash All" or "+ Current" to park open tabs at 0 MB RAM.';
+      title.textContent = 'Vault empty';
+      desc.textContent = 'Use "+ Stash All" or "+ Current" to park tabs at 0 MB RAM.';
     } else {
       title.textContent = 'No matching tabs';
-      desc.textContent = 'Try clearing your search query or switching category filters.';
+      desc.textContent = 'Clear search or switch category filters.';
     }
 
     empty.append(title, desc);
@@ -880,15 +849,15 @@ els.searchClear.addEventListener('click', () => {
 });
 
 els.filterPills.addEventListener('click', (e) => {
-  const btn = e.target.closest('.pill');
+  const btn = e.target.closest('.filter-tab');
   if (!btn) return;
   const nextFilter = btn.dataset.filter || 'All';
   state.activeFilter = nextFilter;
 
-  for (const pill of els.filterPills.querySelectorAll('.pill')) {
-    const active = pill.dataset.filter === nextFilter;
-    pill.classList.toggle('is-active', active);
-    pill.setAttribute('aria-selected', String(active));
+  for (const tabBtn of els.filterPills.querySelectorAll('.filter-tab')) {
+    const active = tabBtn.dataset.filter === nextFilter;
+    tabBtn.classList.toggle('is-active', active);
+    tabBtn.setAttribute('aria-selected', String(active));
   }
   render();
 });

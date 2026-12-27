@@ -9,20 +9,20 @@ export default function App() {
   const [section, setSection] = useState<ActiveSection>('simulator');
 
   return (
-    <div className="min-h-screen bg-[#0b1120] text-slate-100 flex flex-col">
-      {/* 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-20 bg-[#0b1120]/95 backdrop-blur border-b border-slate-800/90">
-        <div className="max-w-[1380px] mx-auto px-6 h-15 flex items-center justify-between gap-8">
-          {/* Zone 1: Brand wordmark (single line) */}
+    <div className="min-h-screen bg-[#000000] text-[#FFFFFF] flex flex-col">
+      {/* 3-Zone Top Bar */}
+      <header className="sticky top-0 z-20 bg-[#000000] border-b border-[#262626]">
+        <div className="max-w-[1380px] mx-auto px-6 h-14 flex items-center justify-between gap-8">
+          {/* Zone 1: Monochrome geometric logo + single-line wordmark */}
           <button
             type="button"
             onClick={() => setSection('simulator')}
-            className="flex items-center gap-2.5 text-base font-bold tracking-tight text-slate-100 whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-[#FFFFFF] whitespace-nowrap shrink-0 cursor-pointer"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
+              width="22"
+              height="22"
               viewBox="0 0 64 64"
               fill="none"
               aria-hidden="true"
@@ -32,14 +32,14 @@ export default function App() {
                 y="3"
                 width="58"
                 height="58"
-                rx="14"
-                fill="#0f172a"
-                stroke="#10b981"
-                strokeWidth="4"
+                rx="8"
+                fill="#000000"
+                stroke="#FFFFFF"
+                strokeWidth="3.5"
               />
-              <rect x="14" y="16" width="36" height="8" rx="4" fill="#10b981" />
-              <rect x="14" y="28" width="28" height="8" rx="4" fill="#38bdf8" />
-              <rect x="14" y="40" width="20" height="8" rx="4" fill="#94a3b8" />
+              <rect x="14" y="16" width="36" height="7" rx="1.5" fill="#FFFFFF" />
+              <rect x="14" y="28.5" width="26" height="7" rx="1.5" fill="#A3A3A3" />
+              <rect x="14" y="41" width="18" height="7" rx="1.5" fill="#525252" />
             </svg>
             TabVault
           </button>
@@ -47,15 +47,15 @@ export default function App() {
           {/* Zone 2: Clean single-line text nav links */}
           <nav
             aria-label="Primary navigation"
-            className="flex items-center gap-6 text-sm font-medium"
+            className="flex items-center gap-6 text-[13px] font-medium"
           >
             <button
               type="button"
               onClick={() => setSection('simulator')}
-              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-14 border-b transition-colors duration-100 whitespace-nowrap shrink-0 cursor-pointer ${
                 section === 'simulator'
-                  ? 'border-emerald-400 text-slate-100'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'border-[#FFFFFF] text-[#FFFFFF]'
+                  : 'border-transparent text-[#A3A3A3] hover:text-[#FFFFFF]'
               }`}
             >
               Live Simulator
@@ -63,10 +63,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => setSection('source')}
-              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-14 border-b transition-colors duration-100 whitespace-nowrap shrink-0 cursor-pointer ${
                 section === 'source'
-                  ? 'border-emerald-400 text-slate-100'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'border-[#FFFFFF] text-[#FFFFFF]'
+                  : 'border-transparent text-[#A3A3A3] hover:text-[#FFFFFF]'
               }`}
             >
               Source Files
@@ -74,22 +74,22 @@ export default function App() {
             <button
               type="button"
               onClick={() => setSection('install')}
-              className={`py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-14 border-b transition-colors duration-100 whitespace-nowrap shrink-0 cursor-pointer ${
                 section === 'install'
-                  ? 'border-emerald-400 text-slate-100'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'border-[#FFFFFF] text-[#FFFFFF]'
+                  : 'border-transparent text-[#A3A3A3] hover:text-[#FFFFFF]'
               }`}
             >
               Install Guide
             </button>
           </nav>
 
-          {/* Zone 3: 1 primary CTA */}
+          {/* Zone 3: 1 primary monochrome CTA */}
           <div className="shrink-0">
             <a
               href="/downloads/chromium-tabvault.zip"
               download="chromium-tabvault.zip"
-              className="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center px-3.5 py-2 rounded-[4px] bg-[#FFFFFF] hover:bg-[#E5E5E5] text-[#000000] text-xs font-semibold transition-colors duration-100 whitespace-nowrap shrink-0"
             >
               Download Bundle
             </a>
@@ -99,28 +99,28 @@ export default function App() {
 
       {/* Main Content */}
       <main className="flex-1 max-w-[1380px] w-full mx-auto px-6 py-8">
-        <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#262626]">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-100 text-balance">
-              {section === 'simulator' && 'Zero-RAM Vertical Tab Manager for Developers'}
+            <h1 className="text-2xl font-semibold tracking-[-0.02em] text-[#FFFFFF] text-balance">
+              {section === 'simulator' && 'Zero-RAM Vertical Tab Manager'}
               {section === 'source' && 'Zero-Dependency Extension Source Tree'}
               {section === 'install' && 'Cross-Browser Packaging & Installation'}
             </h1>
-            <p className="mt-1.5 text-sm text-slate-400 max-w-2xl">
+            <p className="mt-1.5 text-[13px] text-[#A3A3A3] max-w-2xl">
               {section === 'simulator' &&
-                'Test the real vanilla JavaScript TabVault sidebar live against simulated developer tabs, memory reclamation, auto-tagging, and inline notes.'}
+                'Live sandbox running the unmodified vanilla JavaScript TabVault sidebar against simulated developer tabs, memory reclamation, auto-tagging, and inline notes.'}
               {section === 'source' &&
                 'Inspect every file in tabvault/ — pure HTML, CSS, JavaScript, Manifest V3 configs, and Node.js built-in build scripts with zero npm dependencies.'}
               {section === 'install' &&
                 'Download pre-built Manifest V3 archives or build locally from source for Firefox, Google Chrome, Brave, and Microsoft Edge.'}
             </p>
           </div>
-          <div className="text-xs text-slate-400 flex items-center gap-2 shrink-0">
+          <div className="text-xs font-mono text-[#A3A3A3] flex items-center gap-2 shrink-0">
             <span>Manifest V3</span>
-            <span aria-hidden="true">·</span>
+            <span className="text-[#525252]" aria-hidden="true">/</span>
             <span>0 Dependencies</span>
-            <span aria-hidden="true">·</span>
-            <span>MIT License</span>
+            <span className="text-[#525252]" aria-hidden="true">/</span>
+            <span>MIT</span>
           </div>
         </div>
 
