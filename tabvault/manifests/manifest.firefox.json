@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "TabVault",
+  "version": "1.0.0",
+  "description": "Zero-RAM vertical tab manager for developers. Stash, tag, annotate, and freeze browser tabs without memory bloat.",
+  "icons": {
+    "16": "icon.svg",
+    "48": "icon.svg",
+    "128": "icon.svg"
+  },
+  "action": {
+    "default_title": "Toggle TabVault Sidebar",
+    "default_icon": "icon.svg"
+  },
+  "sidebar_action": {
+    "default_title": "TabVault",
+    "default_panel": "sidebar.html",
+    "default_icon": "icon.svg",
+    "open_at_install": true
+  },
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "permissions": [
+    "tabs",
+    "storage"
+  ],
+  "commands": {
+    "_execute_sidebar_action": {
+      "suggested_key": {
+        "default": "Alt+V"
+      },
+      "description": "Toggle TabVault sidebar"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tabvault@opensource.dev",
+      "strict_min_version": "121.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

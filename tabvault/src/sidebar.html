@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabVault</title>
+  <link rel="stylesheet" href="sidebar.css" />
+</head>
+<body>
+  <div class="vault-app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="58" height="58" rx="14" fill="#0f172a" stroke="#10b981" stroke-width="5" />
+          <rect x="14" y="16" width="36" height="8" rx="4" fill="#10b981" />
+          <rect x="14" y="28" width="28" height="8" rx="4" fill="#38bdf8" />
+          <rect x="14" y="40" width="20" height="8" rx="4" fill="#94a3b8" />
+        </svg>
+        <h1 class="brand-title">TabVault</h1>
+        <span id="vault-count" class="count-badge" title="Total tabs stored in vault">0</span>
+      </div>
+
+      <div class="mode-toggle" role="group" aria-label="Tab click behavior">
+        <button id="mode-pop" type="button" class="mode-btn is-active" data-mode="pop" title="Open tab and remove from vault">Pop</button>
+        <button id="mode-keep" type="button" class="mode-btn" data-mode="keep" title="Open tab and keep in vault">Keep</button>
+      </div>
+    </header>
+
+    <!-- Primary Action Row -->
+    <section class="action-row" aria-label="Tab actions">
+      <button id="btn-stash-all" type="button" class="action-btn action-btn--primary" title="Save eligible open tabs and close them to free RAM">
+        + Stash All
+      </button>
+      <button id="btn-stash-current" type="button" class="action-btn action-btn--secondary" title="Save and close only the active tab">
+        + Current
+      </button>
+      <button id="btn-freeze-ram" type="button" class="action-btn action-btn--freeze" title="Discard inactive tabs from RAM without closing them">
+        ❄ Freeze RAM
+      </button>
+    </section>
+
+    <!-- Sticky Search & Filter Bar -->
+    <section class="sticky-controls" aria-label="Search and filter">
+      <div class="search-wrap">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          class="search-input"
+          placeholder="Filter by title, domain, or note..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search saved tabs"
+        />
+        <button id="search-clear" type="button" class="search-clear" aria-label="Clear search" hidden>&times;</button>
+      </div>
+
+      <div id="filter-pills" class="filter-pills" role="tablist" aria-label="Filter by category">
+        <button type="button" class="pill is-active" role="tab" aria-selected="true" data-filter="All">All</button>
+        <button type="button" class="pill" role="tab" aria-selected="false" data-filter="Code">Code</button>
+        <button type="button" class="pill" role="tab" aria-selected="false" data-filter="Docs">Docs</button>
+        <button type="button" class="pill" role="tab" aria-selected="false" data-filter="Local">Local</button>
+        <button type="button" class="pill" role="tab" aria-selected="false" data-filter="Cloud">Cloud</button>
+        <button type="button" class="pill" role="tab" aria-selected="false" data-filter="Other">Other</button>
+      </div>
+    </section>
+
+    <!-- Toast Feedback -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- Scrollable Vault List -->
+    <main id="vault-list" class="vault-list" aria-label="Saved tabs">
+      <!-- Populated dynamically by sidebar.js -->
+    </main>
+
+    <!-- Footer Bar -->
+    <footer class="footer">
+      <div id="ram-counter" class="ram-counter">0 tabs parked at 0 MB RAM</div>
+      <div class="footer-actions">
+        <button id="btn-copy-md" type="button" class="footer-btn" title="Copy vault as Markdown checklist">Copy MD</button>
+        <button id="btn-export-json" type="button" class="footer-btn" title="Download vault backup as JSON">Export JSON</button>
+        <button id="btn-import-json" type="button" class="footer-btn" title="Import tabs from JSON backup">Import JSON</button>
+        <button id="btn-clear" type="button" class="footer-btn footer-btn--danger" title="Clear all saved tabs">Clear</button>
+        <input id="import-file-input" type="file" accept=".json,application/json" hidden />
+      </div>
+    </footer>
+  </div>
+
+  <script src="sidebar.js"></script>
+</body>
+</html>

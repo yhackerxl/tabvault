@@ -1,0 +1,22 @@
+{
+  "name": "tabvault",
+  "version": "1.0.0",
+  "description": "Zero-RAM vertical tab manager for developers across Firefox, Chrome, Brave, and Edge.",
+  "license": "MIT",
+  "scripts": {
+    "icons": "node scripts/generate-icons.js",
+    "build": "node build.js",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "keywords": [
+    "browser-extension",
+    "firefox",
+    "chrome",
+    "brave",
+    "edge",
+    "vertical-tabs",
+    "tab-manager",
+    "developer-tools",
+    "zero-dependency"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "TabVault — Zero-RAM Vertical Tab Manager",
+  "description": "Zero-dependency, open-source cross-browser vertical tab manager extension for developers across Firefox, Chrome, Brave, and Edge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
