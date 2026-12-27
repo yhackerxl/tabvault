@@ -1,4 +1,5 @@
 import backgroundJs from '../../tabvault/src/background.js?raw';
+import contentJs from '../../tabvault/src/content.js?raw';
 import iconSvg from '../../tabvault/src/icon.svg?raw';
 import sidebarHtml from '../../tabvault/src/sidebar.html?raw';
 import sidebarCss from '../../tabvault/src/sidebar.css?raw';
@@ -26,9 +27,6 @@ export interface ProjectFile {
 }
 
 export const RAW_EXTENSION_ASSETS = {
-  sidebarHtml,
-  sidebarCss,
-  sidebarJs,
   iconSvg,
   icons: {
     16: icon16Url,
@@ -39,11 +37,19 @@ export const RAW_EXTENSION_ASSETS = {
 
 export const PROJECT_FILES: ProjectFile[] = [
   {
+    path: 'tabvault/src/content.js',
+    folder: 'src',
+    name: 'content.js',
+    language: 'javascript',
+    summary: 'Isolated Shadow DOM White Frosted-Glass Floating Widget with pointer dragging and pill minimize.',
+    content: contentJs,
+  },
+  {
     path: 'tabvault/src/background.js',
     folder: 'src',
     name: 'background.js',
     language: 'javascript',
-    summary: 'Cross-browser service worker bridging Firefox sidebarAction and Chromium sidePanel.',
+    summary: 'Cross-browser MV3 worker handling STASH_TABS, FREEZE_TABS, OPEN_TAB, and TOGGLE_VAULT fallback.',
     content: backgroundJs,
   },
   {
@@ -51,7 +57,7 @@ export const PROJECT_FILES: ProjectFile[] = [
     folder: 'src',
     name: 'icon.svg',
     language: 'svg',
-    summary: '64x64 pure monochrome Black & White geometric vector icon with 3 stacked tab bars.',
+    summary: '64x64 monochrome near-black vector icon with three crisp geometric tab bars.',
     content: iconSvg,
   },
   {
@@ -59,7 +65,7 @@ export const PROJECT_FILES: ProjectFile[] = [
     folder: 'src',
     name: 'sidebar.html',
     language: 'html',
-    summary: 'Vertical sidebar markup with monochrome SVG icons, sticky search, filter tabs, and footer.',
+    summary: 'Standalone frosted-glass fallback page for restricted about: and chrome:// URLs.',
     content: sidebarHtml,
   },
   {
@@ -67,7 +73,7 @@ export const PROJECT_FILES: ProjectFile[] = [
     folder: 'src',
     name: 'sidebar.css',
     language: 'css',
-    summary: 'Zero-dependency pure monochrome Black & White stylesheet with Swiss-grid typography.',
+    summary: 'White Frosted-Glass & Monochrome stylesheet for the standalone fallback view.',
     content: sidebarCss,
   },
   {
@@ -75,7 +81,7 @@ export const PROJECT_FILES: ProjectFile[] = [
     folder: 'src',
     name: 'sidebar.js',
     language: 'javascript',
-    summary: 'Vanilla JS vault controller: Stash All, Current, Freeze RAM, Pop/Keep, inline notes, and MD/JSON I/O.',
+    summary: 'Vanilla JS standalone vault controller for restricted browser pages.',
     content: sidebarJs,
   },
   {
@@ -83,7 +89,7 @@ export const PROJECT_FILES: ProjectFile[] = [
     folder: 'manifests',
     name: 'manifest.firefox.json',
     language: 'json',
-    summary: 'Firefox Manifest V3 with sidebar_action, Alt+V command, and gecko data collection metadata.',
+    summary: 'Firefox MV3 v1.1.0 with gecko 140.0+, gecko_android 142.0+, content_scripts, and 0 AMO warnings.',
     content: manifestFirefox,
   },
   {
@@ -91,7 +97,7 @@ export const PROJECT_FILES: ProjectFile[] = [
     folder: 'manifests',
     name: 'manifest.chromium.json',
     language: 'json',
-    summary: 'Chromium Manifest V3 with side_panel, sidePanel permission, service worker, and PNG icons.',
+    summary: 'Chromium MV3 v1.1.0 with content_scripts, toggle-vault Alt+V shortcut, and PNG icons.',
     content: manifestChromium,
   },
   {
@@ -115,7 +121,7 @@ export const PROJECT_FILES: ProjectFile[] = [
     folder: 'root',
     name: 'package.json',
     language: 'json',
-    summary: 'Zero-dependency package manifest with icons, build, and clean scripts.',
+    summary: 'Zero-dependency v1.1.0 package manifest with icons, build, and clean scripts.',
     content: pkgJson,
   },
   {
@@ -139,7 +145,7 @@ export const PROJECT_FILES: ProjectFile[] = [
     folder: 'root',
     name: 'README.md',
     language: 'markdown',
-    summary: 'Documentation, architecture overview, build commands, and browser installation steps.',
+    summary: 'v1.1.0 documentation, floating architecture overview, build commands, and browser install steps.',
     content: readmeMd,
   },
 ];

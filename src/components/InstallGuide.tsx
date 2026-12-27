@@ -13,14 +13,14 @@ const INSTALL_STEPS: Record<
   }
 > = {
   firefox: {
-    name: 'Mozilla Firefox (121+)',
+    name: 'Mozilla Firefox (140+)',
     url: 'about:debugging#/runtime/this-firefox',
     folder: 'tabvault/dist/firefox/manifest.json',
     steps: [
-      'Run npm run build inside tabvault/ to generate dist/firefox/.',
+      'Run npm run build inside tabvault/ to build dist/firefox/ and dist/firefox-tabvault.zip (v1.1.0).',
       'Open about:debugging#/runtime/this-firefox in Firefox.',
       'Click "Load Temporary Add-on..." and select tabvault/dist/firefox/manifest.json.',
-      'Click the TabVault toolbar icon or press Alt+V to toggle the vertical sidebar.',
+      'Press Alt+V or click the TabVault toolbar icon on any webpage to open the frosted-glass floating widget.',
     ],
   },
   chrome: {
@@ -28,10 +28,10 @@ const INSTALL_STEPS: Record<
     url: 'chrome://extensions',
     folder: 'tabvault/dist/chromium',
     steps: [
-      'Run npm run build inside tabvault/ to generate PNG icons and dist/chromium/.',
+      'Run npm run build inside tabvault/ to generate PNG icons and dist/chromium/ (v1.1.0).',
       'Open chrome://extensions and enable Developer mode in the top-right corner.',
       'Click "Load unpacked" and choose the tabvault/dist/chromium folder.',
-      'Pin TabVault to the toolbar and click the icon or press Alt+V to open the side panel.',
+      'Pin TabVault to the toolbar and click the icon or press Alt+V on any webpage to launch the floating widget.',
     ],
   },
   brave: {
@@ -42,7 +42,7 @@ const INSTALL_STEPS: Record<
       'Run npm run build inside tabvault/.',
       'Open brave://extensions and enable Developer mode.',
       'Click "Load unpacked" and select tabvault/dist/chromium.',
-      'Click the TabVault icon or press Alt+V to launch the side panel.',
+      'Click the TabVault icon or press Alt+V to toggle the draggable frosted-glass widget.',
     ],
   },
   edge: {
@@ -53,7 +53,7 @@ const INSTALL_STEPS: Record<
       'Run npm run build inside tabvault/.',
       'Open edge://extensions and toggle Developer mode in the left navigation.',
       'Click "Load unpacked" and select tabvault/dist/chromium.',
-      'Click the TabVault icon or press Alt+V to open the side panel.',
+      'Click the TabVault icon or press Alt+V to open the floating widget.',
     ],
   },
 };
@@ -63,43 +63,43 @@ export function InstallGuide() {
   const active = INSTALL_STEPS[browser];
 
   return (
-    <div className="space-y-6">
-      {/* Pre-built Bundles */}
+    <div className="space-y-5">
+      {/* Pre-built v1.1.0 Bundles */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-[#0A0A0A] border border-[#262626] rounded-[6px] p-5 flex items-center justify-between gap-4">
+        <div className="bg-white border border-black/12 rounded-[8px] p-5 flex items-center justify-between gap-4">
           <div>
-            <h3 className="text-sm font-semibold text-[#FFFFFF] tracking-[-0.02em]">
-              Firefox MV3 Package
+            <h3 className="text-sm font-semibold text-[#09090B] tracking-[-0.02em]">
+              Firefox MV3 Package (v1.1.0)
             </h3>
-            <p className="mt-1 text-xs text-[#A3A3A3]">
-              Includes <code className="text-[#FFFFFF]">sidebar_action</code>,{' '}
-              <code className="text-[#FFFFFF]">icon.svg</code>, and Gecko data permissions.
+            <p className="mt-1 text-xs text-[#52525B]">
+              Shadow DOM floating widget, <code className="text-[#09090B]">gecko 140.0+</code> &amp;{' '}
+              <code className="text-[#09090B]">gecko_android 142.0+</code> for 0 AMO warnings.
             </p>
           </div>
           <a
             href="/downloads/firefox-tabvault.zip"
             download="firefox-tabvault.zip"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] bg-[#FFFFFF] hover:bg-[#E5E5E5] text-[#000000] text-xs font-semibold transition-colors duration-100 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] bg-[#09090B] hover:bg-[#27272A] text-[#FFFFFF] text-xs font-semibold transition-colors duration-100 whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
             firefox-tabvault.zip
           </a>
         </div>
 
-        <div className="bg-[#0A0A0A] border border-[#262626] rounded-[6px] p-5 flex items-center justify-between gap-4">
+        <div className="bg-white border border-black/12 rounded-[8px] p-5 flex items-center justify-between gap-4">
           <div>
-            <h3 className="text-sm font-semibold text-[#FFFFFF] tracking-[-0.02em]">
-              Chromium MV3 Package
+            <h3 className="text-sm font-semibold text-[#09090B] tracking-[-0.02em]">
+              Chromium MV3 Package (v1.1.0)
             </h3>
-            <p className="mt-1 text-xs text-[#A3A3A3]">
-              Chrome, Brave &amp; Edge bundle with <code className="text-[#FFFFFF]">sidePanel</code>{' '}
-              and generated 16/48/128 PNG icons.
+            <p className="mt-1 text-xs text-[#52525B]">
+              Chrome, Brave &amp; Edge bundle with <code className="text-[#09090B]">content.js</code>{' '}
+              floating widget and generated 16/48/128 PNG icons.
             </p>
           </div>
           <a
             href="/downloads/chromium-tabvault.zip"
             download="chromium-tabvault.zip"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] bg-[#0A0A0A] hover:bg-[#171717] border border-[#262626] hover:border-[#404040] text-[#FFFFFF] text-xs font-semibold transition-colors duration-100 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-[5px] bg-white/75 hover:bg-white border border-black/14 hover:border-black/28 text-[#09090B] text-xs font-semibold transition-colors duration-100 whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5" strokeWidth={1.5} />
             chromium-tabvault.zip
@@ -108,38 +108,38 @@ export function InstallGuide() {
       </div>
 
       {/* Build Commands */}
-      <div className="bg-[#0A0A0A] border border-[#262626] rounded-[6px] p-5">
-        <div className="flex items-center gap-2 text-sm font-semibold text-[#FFFFFF] tracking-[-0.02em]">
-          <Terminal className="w-4 h-4 text-[#A3A3A3]" strokeWidth={1.5} />
+      <div className="bg-white border border-black/12 rounded-[8px] p-5">
+        <div className="flex items-center gap-2 text-sm font-semibold text-[#09090B] tracking-[-0.02em]">
+          <Terminal className="w-4 h-4 text-[#52525B]" strokeWidth={1.5} />
           Zero-Dependency Build Commands
         </div>
-        <p className="mt-1 text-xs text-[#A3A3A3]">
-          No <code className="text-[#FFFFFF]">npm install</code> required. Uses only Node.js
-          built-in <code className="text-[#FFFFFF]">fs</code>,{' '}
-          <code className="text-[#FFFFFF]">path</code>, and{' '}
-          <code className="text-[#FFFFFF]">zlib</code> modules.
+        <p className="mt-1 text-xs text-[#52525B]">
+          No <code className="text-[#09090B]">npm install</code> required. Uses only Node.js
+          built-in <code className="text-[#09090B]">fs</code>,{' '}
+          <code className="text-[#09090B]">path</code>, and{' '}
+          <code className="text-[#09090B]">zlib</code> modules.
         </p>
 
-        <pre className="mt-3 p-4 rounded-[4px] bg-[#000000] border border-[#262626] text-xs font-mono text-[#FFFFFF] overflow-x-auto leading-relaxed">
+        <pre className="mt-3 p-4 rounded-[6px] bg-[#FAFAFA] border border-black/10 text-xs font-mono text-[#09090B] overflow-x-auto leading-relaxed">
 {`cd tabvault
-npm run build   # Generates PNG icons, dist/firefox/, dist/chromium/, and both .zip archives
+npm run build   # Generates PNG icons, dist/firefox/, dist/chromium/, and both v1.1.0 .zip archives
 npm run icons   # Regenerate 16x16, 48x48, and 128x128 PNG icons into src/icons/
 npm run clean   # Remove dist/ build output`}
         </pre>
       </div>
 
       {/* Browser-specific Install Steps */}
-      <div className="bg-[#0A0A0A] border border-[#262626] rounded-[6px] overflow-hidden">
-        <div className="flex items-center gap-1 p-2 border-b border-[#262626] bg-[#000000] overflow-x-auto">
+      <div className="bg-white border border-black/12 rounded-[8px] overflow-hidden">
+        <div className="flex items-center gap-1 p-2 border-b border-black/10 bg-[#FAFAFA] overflow-x-auto">
           {(['firefox', 'chrome', 'brave', 'edge'] as BrowserTarget[]).map((key) => (
             <button
               key={key}
               type="button"
               onClick={() => setBrowser(key)}
-              className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors duration-100 whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-[5px] text-xs font-medium transition-colors duration-100 whitespace-nowrap shrink-0 cursor-pointer ${
                 browser === key
-                  ? 'bg-[#FFFFFF] text-[#000000] font-semibold'
-                  : 'text-[#A3A3A3] hover:text-[#FFFFFF] hover:bg-[#141414]'
+                  ? 'bg-[#09090B] text-[#FFFFFF] font-semibold'
+                  : 'text-[#52525B] hover:text-[#09090B] hover:bg-black/5'
               }`}
             >
               {INSTALL_STEPS[key].name}
@@ -148,22 +148,22 @@ npm run clean   # Remove dist/ build output`}
         </div>
 
         <div className="p-5 space-y-4">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#A3A3A3]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#52525B]">
             <span>
               Extensions Page:{' '}
-              <code className="text-[#FFFFFF] font-mono">{active.url}</code>
+              <code className="text-[#09090B] font-mono">{active.url}</code>
             </span>
-            <span className="text-[#525252]" aria-hidden="true">/</span>
+            <span className="text-[#A1A1AA]" aria-hidden="true">/</span>
             <span>
               Load Target:{' '}
-              <code className="text-[#FFFFFF] font-mono">{active.folder}</code>
+              <code className="text-[#09090B] font-mono">{active.folder}</code>
             </span>
           </div>
 
           <ol className="space-y-3">
             {active.steps.map((step, index) => (
-              <li key={index} className="flex items-start gap-3 text-[13px] text-[#E5E5E5]">
-                <span className="font-mono tabular-nums text-xs font-semibold text-[#A3A3A3] mt-0.5 w-6 shrink-0">
+              <li key={index} className="flex items-start gap-3 text-[13px] text-[#09090B]">
+                <span className="font-mono tabular-nums text-xs font-semibold text-[#71717A] mt-0.5 w-6 shrink-0">
                   0{index + 1}.
                 </span>
                 <span>{step}</span>

@@ -1,24 +1,26 @@
-# TabVault
+# TabVault v1.1.0
 
-**A zero-dependency, zero-RAM vertical tab manager for developers.**
+**A zero-dependency, zero-RAM floating tab manager for developers.**
 
-TabVault parks inactive research tabs, pull requests, documentation, and cloud dashboards into a fast vertical sidebar backed by local extension storage—closing stashed tabs so they consume **0 MB of RAM** while leaving your pinned tabs, audio streams, and `localhost` dev servers untouched.
+TabVault floats cleanly above any webpage inside an isolated Shadow DOM **White Frosted-Glass Widget** that you can drag anywhere on screen or collapse into a tiny draggable corner pill (`TabVault • 0`). Stashed tabs are closed immediately so they consume **0 MB of RAM**, while pinned tabs, audible tabs, and `localhost` dev servers stay untouched.
 
 ---
 
 ## Features
 
-- **Zero Dependencies, Zero Telemetry**: Pure vanilla HTML, CSS, JavaScript, and Node.js built-in modules (`fs`, `path`, `zlib`). No frameworks, bundlers, analytics, or remote requests.
-- **Smart `+ Stash All`**: Saves open tabs into your vault with URL deduplication, automatically skips **pinned tabs**, **audible tabs**, and **`localhost` / `127.0.0.1` dev servers**, guarantees at least one tab stays open in the window, and closes the stashed tabs to reclaim memory immediately.
+- **Zero Dependencies, Zero Telemetry**: Pure vanilla HTML, CSS, JavaScript, and Node.js built-in modules (`fs`, `path`, `zlib`). No frameworks, bundlers, analytics, or external requests.
+- **Draggable & Minimizable Frosted-Glass Widget**:
+  - Compact responsive footprint (`min(300px, calc(100vw - 24px))` × `min(460px, calc(100vh - 32px))`).
+  - Isolated Shadow DOM (`z-index: 2147483647`) prevents host webpage CSS from breaking the layout.
+  - Grab the header to drag anywhere within viewport bounds; `{ x, y }` coordinates persist across pages in `storage.local`.
+  - Click `−` to minimize into a sleek draggable pill (`TabVault • 0`); click the pill to expand.
+  - Click `×` to hide until reopened via the toolbar icon or **`Alt+V`**.
+- **Smart `+ Stash All`**: Deduplicates URLs, automatically skips **pinned tabs**, **audible tabs**, and **`localhost` / `127.0.0.1` dev servers**, keeps at least one tab open in the window, and closes stashed tabs to reclaim RAM.
 - **`+ Current` Quick Park**: Stashes and closes only the currently active tab.
-- **`Freeze RAM`**: Uses the native `tabs.discard()` API on inactive, non-pinned, non-audible tabs to drop their memory footprint to 0 MB without closing them from your tab strip.
-- **`Pop` vs `Keep` Click Modes**:
-  - **Pop** opens the saved URL in a new active tab and removes it from your vault.
-  - **Keep** opens the saved URL while keeping it pinned inside your vault for repeated reference.
-- **Auto-Category Tagging & Instant Filtering**: Automatically classifies saved URLs into `[CODE]`, `[DOCS]`, `[LOCAL]`, `[CLOUD]`, and `[OTHER]`, paired with a sticky search bar and monochrome filter tabs.
-- **Inline 1-Line Dev Notes**: Attach quick context notes (e.g., `PR #142 auth middleware fix`) directly inside any tab row.
-- **Portable Exports & Backups**: One-click **Copy MD** (Markdown checklist), **Export JSON**, and **Import JSON** with deduplicated merge.
-- **Cross-Browser Keyboard Shortcut**: Toggle the sidebar instantly with **`Alt+V`** in Firefox, Google Chrome, Brave, and Microsoft Edge.
+- **`Freeze RAM`**: Uses `tabs.discard()` on inactive, non-pinned, non-audible tabs to drop RAM usage to 0 MB without closing them.
+- **`Pop` vs `Keep` Modes**: Open saved URLs and either remove them (`Pop`) or retain them (`Keep`).
+- **Auto-Tagging, Inline Notes & Backups**: Classifies tabs into `[CODE]`, `[DOCS]`, `[LOCAL]`, `[CLOUD]`, and `[OTHER]`, supports inline 1-line dev notes, Markdown checklist copy, and JSON export/import.
+- **Restricted Page Fallback**: Invoking TabVault on `about:` or `chrome://` pages automatically opens the standalone frosted-glass `sidebar.html` view.
 
 ---
 
@@ -27,15 +29,16 @@ TabVault parks inactive research tabs, pull requests, documentation, and cloud d
 ```text
 tabvault/
 ├── src/
-│   ├── background.js          # Cross-browser Firefox sidebarAction & Chromium sidePanel controller
-│   ├── icon.svg               # Minimalist 64x64 monochrome Black & White vector icon
-│   ├── icons/                 # Generated 16x16, 48x48, 128x128 PNG icons (for Chromium stores)
-│   ├── sidebar.html           # Vertical sidebar markup
-│   ├── sidebar.css            # Pure monochrome Black & White stylesheet
-│   └── sidebar.js             # Vault storage, auto-tagging, stashing, freezing, notes & I/O
+│   ├── background.js          # MV3 background worker (STASH_TABS, FREEZE_TABS, OPEN_TAB, TOGGLE_VAULT)
+│   ├── content.js             # Isolated Shadow DOM White Frosted-Glass Floating Widget
+│   ├── icon.svg               # Minimalist 64x64 monochrome vector icon
+│   ├── icons/                 # Generated 16x16, 48x48, 128x128 PNG icons
+│   ├── sidebar.html           # Standalone fallback view for restricted browser pages
+│   ├── sidebar.css            # White Frosted-Glass & Monochrome stylesheet
+│   └── sidebar.js             # Standalone fallback logic
 ├── manifests/
-│   ├── manifest.firefox.json  # Firefox Manifest V3 (sidebar_action + gecko settings)
-│   └── manifest.chromium.json # Chromium Manifest V3 (side_panel + service_worker)
+│   ├── manifest.firefox.json  # Firefox MV3 v1.1.0 (gecko 140.0+, gecko_android 142.0+, 0 AMO warnings)
+│   └── manifest.chromium.json # Chromium MV3 v1.1.0 (Chrome, Brave, Edge)
 ├── scripts/
 │   └── generate-icons.js      # Zero-dependency Node.js PNG encoder (zlib + fs)
 ├── build.js                   # Zero-dependency cross-browser build & PKZIP packager
@@ -56,63 +59,36 @@ cd tabvault
 npm run build
 ```
 
-This runs `scripts/generate-icons.js` to generate the PNG icons in `src/icons/`, builds unpacked extensions into `dist/firefox/` and `dist/chromium/`, and creates store-ready archives:
+Generates PNG icons in `src/icons/`, unpacked builds in `dist/firefox/` and `dist/chromium/`, and store-ready archives:
 
 - `dist/firefox-tabvault.zip`
 - `dist/chromium-tabvault.zip`
-
-Additional scripts:
-
-```bash
-npm run icons   # Regenerate 16x16, 48x48, and 128x128 PNG icons only
-npm run clean   # Remove the dist/ directory
-```
 
 ---
 
 ## Browser Installation Guide
 
-### Mozilla Firefox (121.0+)
+### Mozilla Firefox (140.0+)
 
-1. Run `npm run build` in `tabvault/`.
-2. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`.
-3. Click **Load Temporary Add-on...**.
-4. Select `tabvault/dist/firefox/manifest.json`.
-5. Press **`Alt+V`** or click the TabVault toolbar icon to toggle the sidebar.
+1. Run `npm run build` inside `tabvault/`.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on...** and select `tabvault/dist/firefox/manifest.json`.
+4. Press **`Alt+V`** or click the TabVault toolbar icon on any webpage to open the floating widget.
 
-> For permanent installation, submit `dist/firefox-tabvault.zip` to [addons.mozilla.org](https://addons.mozilla.org/) (AMO) as a self-distributed or public add-on.
+### Google Chrome / Brave / Microsoft Edge
 
-### Google Chrome
-
-1. Run `npm run build` in `tabvault/`.
-2. Open Chrome and navigate to `chrome://extensions`.
-3. Enable **Developer mode** using the toggle in the top-right corner.
-4. Click **Load unpacked** and select the `tabvault/dist/chromium` folder.
-5. Pin TabVault to the toolbar and click the icon (or press **`Alt+V`**) to open the side panel.
-
-### Brave Browser
-
-1. Run `npm run build` in `tabvault/`.
-2. Open Brave and navigate to `brave://extensions`.
-3. Enable **Developer mode** in the top-right corner.
+1. Run `npm run build` inside `tabvault/`.
+2. Open `chrome://extensions`, `brave://extensions`, or `edge://extensions`.
+3. Enable **Developer mode**.
 4. Click **Load unpacked** and select `tabvault/dist/chromium`.
-5. Click the TabVault toolbar icon or press **`Alt+V`** to open the side panel.
-
-### Microsoft Edge
-
-1. Run `npm run build` in `tabvault/`.
-2. Open Edge and navigate to `edge://extensions`.
-3. Enable **Developer mode** in the left sidebar.
-4. Click **Load unpacked** and select `tabvault/dist/chromium`.
-5. Click the TabVault icon in the toolbar (or press **`Alt+V`**) to launch the side panel.
+5. Click the TabVault toolbar icon or press **`Alt+V`** on any page to launch the floating widget.
 
 ---
 
 ## Privacy & Permissions
 
-- `tabs`: Required to read tab titles/URLs when stashing, close stashed tabs, open restored tabs, and discard inactive tabs via **Freeze RAM**.
-- `storage`: Required to persist saved tabs, notes, and click-mode preferences locally in `storage.local`.
-- `sidePanel` *(Chromium only)*: Required to host TabVault inside the native browser side panel.
+- `tabs`: Required to read tab metadata when stashing, close stashed tabs, open restored tabs, and discard inactive tabs via **Freeze RAM**.
+- `storage`: Required to store vaulted tabs, notes, click mode, and widget coordinates locally.
 
 TabVault makes **zero network requests** and collects **no user data** (`data_collection_permissions.required: ["none"]`).
 

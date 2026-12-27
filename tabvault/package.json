@@ -1,7 +1,7 @@
 {
   "name": "tabvault",
-  "version": "1.0.0",
-  "description": "Zero-RAM vertical tab manager for developers across Firefox, Chrome, Brave, and Edge.",
+  "version": "1.1.0",
+  "description": "Zero-RAM floating tab manager for developers across Firefox, Chrome, Brave, and Edge.",
   "license": "MIT",
   "scripts": {
     "icons": "node scripts/generate-icons.js",
